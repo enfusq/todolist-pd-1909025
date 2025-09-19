@@ -20,18 +20,19 @@ function App() {
 				)
 			}}>Add</button>
 
-			<ul>
-				{tasks.map(task => (
-					<li key={task.id}>
-						<p>{task.task}</p>
-						<button onClick={() => {
-							setTasks(
-
-							)
-						}}>X</button>
-					</li>
-				))}
-			</ul>
+			{tasks.length == 0 ? <p>No tasks yet - add one above!</p> :
+				<ul>
+					{tasks.map(task => (
+						<li key={task.id}>
+							<p>{task.task}</p>
+							<button onClick={() => {
+								setTasks(tasks.filter(t => t.id !== task.id))
+							}}>X</button>
+						</li>
+					))}
+				</ul>
+			}
+			
 	    </>
  	)
 }
